@@ -1,0 +1,61 @@
+<div class="pt-24 pb-16 px-4 max-w-2xl mx-auto">
+  @if (pedido(); as p) {
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+
+      <!-- Header -->
+      <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-100">
+        <span class="text-4xl">✅</span>
+        <div>
+          <h1 class="text-xl font-bold text-gray-900">¡Pedido #{{ p.id }} creado!</h1>
+          <p class="text-sm text-gray-500 mt-0.5">Revisa los detalles de tu compra abajo.</p>
+        </div>
+      </div>
+
+      <!-- Info blocks 2×2 -->
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 uppercase font-semibold tracking-wide mb-1">Total</p>
+          <p class="font-bold text-lg text-primary">{{ p.total | currency:'COP':'symbol':'1.0-0' }}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 uppercase font-semibold tracking-wide mb-1">Método de pago</p>
+          <p class="font-bold text-gray-800">{{ p.metodoPago }}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 uppercase font-semibold tracking-wide mb-1">Estado</p>
+          <app-badge-estado [estado]="p.estado"></app-badge-estado>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 uppercase font-semibold tracking-wide mb-1">Dirección de envío</p>
+          <p class="text-sm text-gray-800 leading-snug">{{ p.direccionEnvio }}</p>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <div class="bg-gray-50 rounded-xl p-4 mb-6">
+        <p class="text-xs text-gray-400 uppercase font-semibold tracking-wide mb-3">Productos</p>
+        <div class="space-y-2">
+          @for (detalle of p.detalles; track detalle.id) {
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-700">{{ detalle.producto.nombre }} × {{ detalle.cantidad }}</span>
+              <span class="font-semibold text-gray-800">{{ detalle.subtotal | currency:'COP':'symbol':'1.0-0' }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a routerLink="/pedidos"
+           class="flex-1 text-center bg-primary text-white font-semibold py-3 rounded-xl hover:bg-primary/90 transition-colors">
+          Ver mis pedidos
+        </a>
+        <a routerLink="/productos"
+           class="flex-1 text-center border-2 border-gray-200 text-gray-600 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-colors">
+          Seguir comprando
+        </a>
+      </div>
+
+    </div>
+  }
+</div>

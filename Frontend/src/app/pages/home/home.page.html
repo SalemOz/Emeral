@@ -1,0 +1,77 @@
+<!-- Hero -->
+<section class="min-h-screen bg-gradient-to-br from-primary-dark to-primary flex items-center justify-center px-4 text-white">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+      {{ 'HOME.HERO_TITLE' | translate }}
+    </h1>
+    <p class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+      {{ 'HOME.HERO_SUBTITLE' | translate }}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a routerLink="/cotizador"
+         class="bg-solar hover:bg-solar-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors text-lg">
+        {{ 'HOME.HERO_QUOTE' | translate }} ☀️
+      </a>
+      <a routerLink="/productos"
+         class="border-2 border-white/60 hover:border-white text-white font-semibold px-8 py-3.5 rounded-full transition-colors text-lg">
+        {{ 'HOME.HERO_CTA' | translate }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Beneficios -->
+<section class="py-20 px-4 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">{{ 'HOME.FEATURES_TITLE' | translate }}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center p-6">
+        <div class="text-5xl mb-4">⚡</div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-900">{{ 'HOME.FEATURE_QUALITY' | translate }}</h3>
+        <p class="text-gray-500">{{ 'HOME.FEATURE_QUALITY_DESC' | translate }}</p>
+      </div>
+      <div class="text-center p-6">
+        <div class="text-5xl mb-4">🛡️</div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-900">{{ 'HOME.FEATURE_INSTALL' | translate }}</h3>
+        <p class="text-gray-500">{{ 'HOME.FEATURE_INSTALL_DESC' | translate }}</p>
+      </div>
+      <div class="text-center p-6">
+        <div class="text-5xl mb-4">💰</div>
+        <h3 class="text-xl font-semibold mb-2 text-gray-900">{{ 'HOME.FEATURE_SUPPORT' | translate }}</h3>
+        <p class="text-gray-500">{{ 'HOME.FEATURE_SUPPORT_DESC' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Productos destacados -->
+<section class="py-20 px-4 bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <h2 class="text-3xl font-bold text-gray-900">{{ 'HOME.FEATURED_PRODUCTS' | translate }}</h2>
+      <a routerLink="/productos" class="text-primary hover:text-primary-dark font-medium text-sm">
+        {{ 'HOME.VIEW_ALL' | translate }} →
+      </a>
+    </div>
+
+    @if (loading()) {
+      <app-spinner></app-spinner>
+    } @else {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (producto of destacados(); track producto.id) {
+          <app-tarjeta-producto [producto]="producto"></app-tarjeta-producto>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="py-20 px-4 bg-primary-dark text-white text-center">
+  <h2 class="text-3xl font-bold mb-4">{{ 'QUOTER.TITLE' | translate }}</h2>
+  <p class="text-white/70 mb-8">{{ 'QUOTER.SUBTITLE' | translate }}</p>
+  <a routerLink="/cotizador"
+     class="inline-block bg-solar hover:bg-solar-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors text-lg">
+    {{ 'QUOTER.CALCULATE_BTN' | translate }}
+  </a>
+</section>

@@ -1,0 +1,19 @@
+<h1 class="text-2xl font-bold text-gray-900 mb-8">Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+    <p class="text-sm text-gray-500 mb-1">Productos activos</p>
+    <p class="text-4xl font-bold text-primary">{{ totalProductos() }}</p>
+    <a routerLink="/admin/productos" class="text-xs text-primary hover:underline mt-3 inline-block">Ver productos →</a>
+  </div>
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+    <p class="text-sm text-gray-500 mb-1">Pedidos pendientes</p>
+    <p class="text-4xl font-bold text-solar">{{ pedidosPendientes() }}</p>
+    <a routerLink="/admin/pedidos" class="text-xs text-primary hover:underline mt-3 inline-block">Ver pedidos →</a>
+  </div>
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+    <p class="text-sm text-gray-500 mb-1">Pedidos entregados</p>
+    <p class="text-4xl font-bold text-green-600">{{ pedidosEntregados() }}</p>
+    <a routerLink="/admin/pedidos" class="text-xs text-primary hover:underline mt-3 inline-block">Ver historial →</a>
+  </div>
+</div>

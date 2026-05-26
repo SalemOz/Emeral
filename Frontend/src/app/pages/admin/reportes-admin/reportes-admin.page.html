@@ -1,0 +1,44 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">Reportes</h1>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+  <!-- Reporte de Ventas -->
+  <div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col gap-4">
+    <div class="text-4xl">📊</div>
+    <div>
+      <h2 class="text-lg font-bold text-gray-900 mb-1">Reporte de Ventas</h2>
+      <p class="text-sm text-gray-500">
+        Todos los pedidos en estado <span class="font-medium text-primary">PAGADO</span>
+        y <span class="font-medium text-primary">ENTREGADO</span>.
+        Incluye ID, cliente, total, fecha y estado.
+      </p>
+    </div>
+    <button (click)="descargarVentas()"
+            [disabled]="cargandoVentas()"
+            class="mt-auto bg-primary hover:bg-primary-dark text-white py-2 rounded-xl
+                   text-sm font-semibold transition-colors disabled:opacity-60">
+      {{ cargandoVentas() ? 'Generando PDF...' : 'Descargar PDF' }}
+    </button>
+  </div>
+
+  <!-- Reporte de Stock -->
+  <div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col gap-4">
+    <div class="text-4xl">📦</div>
+    <div>
+      <h2 class="text-lg font-bold text-gray-900 mb-1">Reporte de Stock</h2>
+      <p class="text-sm text-gray-500">
+        Todos los <span class="font-medium text-primary">productos activos</span>.
+        Incluye nombre, marca, unidades disponibles, precio y potencia.
+      </p>
+    </div>
+    <button (click)="descargarStock()"
+            [disabled]="cargandoStock()"
+            class="mt-auto bg-primary hover:bg-primary-dark text-white py-2 rounded-xl
+                   text-sm font-semibold transition-colors disabled:opacity-60">
+      {{ cargandoStock() ? 'Generando PDF...' : 'Descargar PDF' }}
+    </button>
+  </div>
+
+</div>

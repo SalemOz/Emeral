@@ -1,0 +1,79 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">Productos</h1>
+  <button (click)="abrirCrear()"
+          class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
+    + Nuevo producto
+  </button>
+</div>
+
+@if (loading()) {
+  <app-spinner></app-spinner>
+} @else {
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+        <tr>
+          <th class="px-4 py-3 text-left">Nombre</th>
+          <th class="px-4 py-3 text-right">Watts</th>
+          <th class="px-4 py-3 text-right">Precio</th>
+          <th class="px-4 py-3 text-right">Stock</th>
+          <th class="px-4 py-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of productos(); track p.id) {
+          <tr class="border-t border-gray-50 hover:bg-gray-50/50">
+            <td class="px-4 py-3 font-medium text-gray-900">{{ p.nombre }}</td>
+            <td class="px-4 py-3 text-right text-gray-600">{{ p.potenciaWatts }}W</td>
+            <td class="px-4 py-3 text-right text-primary font-semibold">${{ p.precio | number:'1.0-0' }}</td>
+            <td class="px-4 py-3 text-right text-gray-600">{{ p.stock }}</td>
+            <td class="px-4 py-3 text-center">
+              <div class="flex justify-center gap-2">
+                <button (click)="abrirEditar(p)" class="text-xs text-primary hover:underline">Editar</button>
+                <button (click)="eliminar(p.id)" class="text-xs text-red-500 hover:underline">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (modalAbierto()) {
+  <div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+      <h2 class="text-lg font-bold mb-4">{{ editando() ? 'Editar' : 'Nuevo' }} producto</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()" class="space-y-3">
+        <input formControlName="nombre" placeholder="Nombre *"
+               class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+        <textarea formControlName="descripcion" placeholder="Descripción *" rows="2"
+                  class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm"></textarea>
+        <div class="grid grid-cols-2 gap-3">
+          <input formControlName="precio" type="number" placeholder="Precio COP *"
+                 class="border border-gray-200 rounded-xl px-3 py-2 text-sm">
+          <input formControlName="stock" type="number" placeholder="Stock *"
+                 class="border border-gray-200 rounded-xl px-3 py-2 text-sm">
+          <input formControlName="potenciaWatts" type="number" placeholder="Potencia (W) *"
+                 class="border border-gray-200 rounded-xl px-3 py-2 text-sm">
+          <input formControlName="eficiencia" type="number" placeholder="Eficiencia % *"
+                 class="border border-gray-200 rounded-xl px-3 py-2 text-sm">
+          <input formControlName="garantiaAnios" type="number" placeholder="Garantía (años) *"
+                 class="border border-gray-200 rounded-xl px-3 py-2 text-sm col-span-2">
+        </div>
+        <input formControlName="imagenUrl" placeholder="URL de imagen (opcional)"
+               class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+        <div class="flex gap-3 pt-2">
+          <button type="button" (click)="cerrar()"
+                  class="flex-1 border border-gray-200 text-gray-700 py-2 rounded-xl text-sm hover:bg-gray-50">
+            Cancelar
+          </button>
+          <button type="submit" [disabled]="guardando() || form.invalid"
+                  class="flex-1 bg-primary text-white py-2 rounded-xl text-sm font-semibold disabled:opacity-60">
+            {{ guardando() ? 'Guardando...' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

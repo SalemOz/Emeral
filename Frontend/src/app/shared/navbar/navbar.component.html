@@ -1,0 +1,174 @@
+<nav class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+     [class]="router.url === '/' ? 'bg-transparent' : 'bg-white shadow-md'">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center">
+        <img src="assets/images/logo.png" alt="EmeraldEnergy"
+             class="h-20 w-auto transition-all"
+             [class]="router.url === '/' ? 'brightness-0 invert' : ''">
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-6">
+        <a routerLink="/productos" routerLinkActive="font-semibold"
+           [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'">
+          {{ 'NAV.CATALOG' | translate }}
+        </a>
+        <a routerLink="/cotizador" routerLinkActive="font-semibold"
+           [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'">
+          {{ 'NAV.QUOTER' | translate }}
+        </a>
+
+        <!-- Ícono carrito con badge -->
+        <a routerLink="/carrito" class="relative"
+           [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'"
+           [attr.aria-label]="'NAV.CART' | translate">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          @if (carrito.cantidad() > 0) {
+            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center leading-none">
+              {{ carrito.cantidad() }}
+            </span>
+          }
+        </a>
+
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin/dashboard"
+             [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'">
+            {{ 'NAV.ADMIN' | translate }}
+          </a>
+          @if (auth.currentUser()?.rol === 'ROLE_ADMIN') {
+            <a routerLink="/admin/usuarios"
+               [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'">
+              {{ 'NAV.USERS' | translate }}
+            </a>
+          }
+        }
+        @if (auth.isLoggedIn()) {
+          <a routerLink="/pedidos"
+             [class]="router.url === '/' ? 'text-white/90 hover:text-white' : 'text-gray-600 hover:text-primary'">
+            {{ 'NAV.MY_ORDERS' | translate }}
+          </a>
+          <button (click)="logout()"
+                  class="text-sm px-4 py-1.5 rounded-full border"
+                  [class]="router.url === '/' ? 'border-white text-white hover:bg-white/10' : 'border-primary text-primary hover:bg-primary/5'">
+            {{ 'NAV.LOGOUT' | translate }}
+          </button>
+        } @else {
+          <a routerLink="/auth"
+             class="text-sm px-4 py-1.5 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors">
+            {{ 'NAV.LOGIN' | translate }}
+          </a>
+        }
+
+        <!-- Selector de idioma (desktop) -->
+        <div class="relative" #langDropdown>
+          <button (click)="toggleLang()"
+                  class="flex items-center gap-1 text-sm px-2 py-1 rounded-md hover:bg-black/5 transition-colors"
+                  [class]="router.url === '/' ? 'text-white/90' : 'text-gray-600'">
+            <span>{{ idioma.idiomaInfo.bandera }}</span>
+            <span class="uppercase font-medium">{{ idioma.idiomaActual() }}</span>
+            <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          @if (langOpen()) {
+            <div class="absolute right-0 mt-1 w-36 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden z-50">
+              @for (lang of idioma.idiomasDisponibles; track lang.codigo) {
+                <button (click)="cambiarIdioma(lang.codigo)"
+                        class="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        [class.font-semibold]="idioma.idiomaActual() === lang.codigo"
+                        [class.text-primary]="idioma.idiomaActual() === lang.codigo">
+                  <span>{{ lang.bandera }}</span>
+                  <span>{{ lang.nombre }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button (click)="toggleMenu()" class="md:hidden p-2"
+              [class]="router.url === '/' ? 'text-white' : 'text-gray-700'"
+              aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          @if (menuOpen()) {
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          } @else {
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          }
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (menuOpen()) {
+    <div class="md:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col gap-3">
+      <a routerLink="/productos" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary">
+        {{ 'NAV.CATALOG' | translate }}
+      </a>
+      <a routerLink="/cotizador" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary">
+        {{ 'NAV.QUOTER' | translate }}
+      </a>
+
+      <!-- Carrito en mobile -->
+      <a routerLink="/carrito" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary flex items-center gap-2">
+        🛒 {{ 'NAV.CART' | translate }}
+        @if (carrito.cantidad() > 0) {
+          <span class="bg-red-500 text-white text-xs font-bold rounded-full px-1.5 py-0.5">
+            {{ carrito.cantidad() }}
+          </span>
+        }
+      </a>
+
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/pedidos" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary">
+          {{ 'NAV.MY_ORDERS' | translate }}
+        </a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin/dashboard" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary">
+            {{ 'NAV.ADMIN' | translate }}
+          </a>
+          @if (auth.currentUser()?.rol === 'ROLE_ADMIN') {
+            <a routerLink="/admin/usuarios" (click)="menuOpen.set(false)" class="text-gray-700 hover:text-primary">
+              {{ 'NAV.USERS' | translate }}
+            </a>
+          }
+        }
+        <button (click)="logout()" class="text-left text-gray-700 hover:text-primary">
+          {{ 'NAV.LOGOUT' | translate }}
+        </button>
+      } @else {
+        <a routerLink="/auth" (click)="menuOpen.set(false)"
+           class="bg-primary text-white px-4 py-2 rounded-full text-center text-sm">
+          {{ 'NAV.LOGIN' | translate }}
+        </a>
+      }
+
+      <!-- Selector de idioma (mobile) -->
+      <div class="border-t border-gray-100 pt-2 mt-1">
+        <p class="text-xs text-gray-400 mb-2">{{ 'NAV.LANGUAGE' | translate }}</p>
+        <div class="flex gap-2">
+          @for (lang of idioma.idiomasDisponibles; track lang.codigo) {
+            <button (click)="cambiarIdioma(lang.codigo)"
+                    class="flex items-center gap-1 px-2 py-1 rounded-md text-sm border transition-colors"
+                    [class.border-primary]="idioma.idiomaActual() === lang.codigo"
+                    [class.text-primary]="idioma.idiomaActual() === lang.codigo"
+                    [class.font-semibold]="idioma.idiomaActual() === lang.codigo"
+                    [class.border-gray-200]="idioma.idiomaActual() !== lang.codigo"
+                    [class.text-gray-600]="idioma.idiomaActual() !== lang.codigo">
+              {{ lang.bandera }} {{ lang.codigo.toUpperCase() }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</nav>

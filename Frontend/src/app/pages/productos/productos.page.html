@@ -1,0 +1,38 @@
+<div class="pt-24 pb-16 px-4 max-w-7xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">{{ 'PRODUCTS.TITLE' | translate }}</h1>
+
+  <div class="mb-8">
+    <input type="text"
+           [value]="query()"
+           (input)="onSearch($any($event.target).value)"
+           [placeholder]="'PRODUCTS.SEARCH_PLACEHOLDER' | translate"
+           class="w-full max-w-md border border-gray-300 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+  </div>
+
+  @if (loading()) {
+    <app-skeleton-productos></app-skeleton-productos>
+  } @else if (productos().length === 0) {
+    <div class="text-center py-16 text-gray-400">
+      <p class="text-5xl mb-4">🔍</p>
+      <p>{{ 'PRODUCTS.NO_RESULTS' | translate }}</p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      @for (producto of productos(); track producto.id) {
+        <app-tarjeta-producto [producto]="producto"></app-tarjeta-producto>
+      }
+    </div>
+
+    @if (!query().trim() && totalPages() > 1) {
+      <div class="flex justify-center gap-2">
+        @for (p of pages(); track p) {
+          <button (click)="cargar(p)"
+                  class="w-9 h-9 rounded-full text-sm font-medium transition-colors"
+                  [class]="page() === p ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+            {{ p + 1 }}
+          </button>
+        }
+      </div>
+    }
+  }
+</div>

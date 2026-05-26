@@ -1,0 +1,53 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">{{ 'ADMIN.ORDERS_TITLE' | translate }}</h1>
+  <div class="flex gap-2 flex-wrap">
+    @for (e of estados; track e) {
+      <button (click)="filtro.set(e)"
+              class="px-3 py-1 rounded-full text-xs font-medium transition-colors"
+              [class]="filtro() === e ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
+        {{ e }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (loading()) {
+  <app-spinner></app-spinner>
+} @else {
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+        <tr>
+          <th class="px-4 py-3 text-left">ID</th>
+          <th class="px-4 py-3 text-left">{{ 'ADMIN.CUSTOMER' | translate }}</th>
+          <th class="px-4 py-3 text-right">{{ 'ORDERS.TOTAL' | translate }}</th>
+          <th class="px-4 py-3 text-left">{{ 'ORDERS.DATE' | translate }}</th>
+          <th class="px-4 py-3 text-left">{{ 'ORDERS.STATUS' | translate }}</th>
+          <th class="px-4 py-3 text-left">{{ 'ADMIN.CHANGE_STATUS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of filtrados(); track p.id) {
+          <tr class="border-t border-gray-50 hover:bg-gray-50/50">
+            <td class="px-4 py-3 text-gray-500">#{{ p.id }}</td>
+            <td class="px-4 py-3 font-medium">{{ p.usuario?.nombre }}</td>
+            <td class="px-4 py-3 text-right font-semibold text-primary">{{ p.total | currency:'COP':'symbol':'1.0-0' }}</td>
+            <td class="px-4 py-3 text-gray-500">{{ p.createdAt | date:'dd/MM/yy' }}</td>
+            <td class="px-4 py-3"><app-badge-estado [estado]="p.estado"></app-badge-estado></td>
+            <td class="px-4 py-3">
+              <select [ngModel]="p.estado"
+                      (ngModelChange)="cambiarEstado(p, $event)"
+                      class="border border-gray-200 rounded-lg px-2 py-1 text-xs bg-white">
+                <option value="PENDIENTE">PENDIENTE</option>
+                <option value="PAGADO">PAGADO</option>
+                <option value="ENVIADO">ENVIADO</option>
+                <option value="ENTREGADO">ENTREGADO</option>
+                <option value="CANCELADO">CANCELADO</option>
+              </select>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

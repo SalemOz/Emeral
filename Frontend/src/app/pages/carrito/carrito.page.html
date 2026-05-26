@@ -1,0 +1,71 @@
+<div class="max-w-3xl mx-auto px-4 py-10 pt-24">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">{{ 'CART.TITLE' | translate }}</h1>
+
+  @if (carrito.items().length === 0) {
+    <div class="text-center py-20">
+      <p class="text-5xl mb-4">🛒</p>
+      <p class="text-gray-500 text-lg mb-2">{{ 'CART.EMPTY' | translate }}</p>
+      <p class="text-gray-400 text-sm mb-6">{{ 'CART.EMPTY_MSG' | translate }}</p>
+      <a routerLink="/productos"
+         class="inline-block bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-colors">
+        {{ 'CART.GO_CATALOG' | translate }}
+      </a>
+    </div>
+  } @else {
+    <!-- Lista de items -->
+    <div class="space-y-3 mb-6">
+      @for (item of carrito.items(); track item.producto.id) {
+        <div class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">
+            ☀️
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-semibold text-gray-800 truncate text-sm">{{ item.producto.nombre }}</p>
+            <p class="text-xs text-gray-400">${{ item.producto.precio | number:'1.0-0' }} / ud.</p>
+          </div>
+          <!-- Controles cantidad -->
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button (click)="carrito.cambiarCantidad(item.producto.id, -1)"
+                    class="w-7 h-7 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center hover:bg-gray-200 transition-colors text-sm font-bold leading-none">
+              −
+            </button>
+            <span class="w-6 text-center font-semibold text-sm text-gray-800">{{ item.cantidad }}</span>
+            <button (click)="carrito.cambiarCantidad(item.producto.id, 1)"
+                    [disabled]="item.cantidad >= item.producto.stock"
+                    class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors text-sm font-bold leading-none disabled:opacity-40 disabled:cursor-not-allowed">
+              +
+            </button>
+          </div>
+          <p class="font-bold text-gray-800 w-20 text-right flex-shrink-0 text-sm">
+            {{ item.producto.precio * item.cantidad | currency:'COP':'symbol':'1.0-0' }}
+          </p>
+          <button (click)="carrito.quitar(item.producto.id)"
+                  class="text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg p-2 transition-colors flex-shrink-0"
+                  [attr.aria-label]="'CART.REMOVE' | translate">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Total -->
+    <div class="flex justify-between items-center bg-gray-50 rounded-xl px-5 py-4 mb-6">
+      <span class="font-semibold text-gray-700">{{ 'CART.TOTAL' | translate }}</span>
+      <span class="text-2xl font-bold text-green-600">{{ carrito.total() | currency:'COP':'symbol':'1.0-0' }}</span>
+    </div>
+
+    <!-- Acciones -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a routerLink="/productos"
+         class="flex-1 text-center border border-gray-300 text-gray-600 px-6 py-3 rounded-xl hover:bg-gray-50 transition-colors">
+        ← {{ 'PRODUCTS.TITLE' | translate }}
+      </a>
+      <a routerLink="/checkout"
+         class="flex-1 text-center bg-green-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-700 transition-colors">
+        {{ 'CART.CHECKOUT' | translate }} →
+      </a>
+    </div>
+  }
+</div>

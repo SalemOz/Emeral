@@ -1,0 +1,52 @@
+<div class="pt-24 pb-16 px-4 max-w-5xl mx-auto">
+  @if (loading()) {
+    <app-spinner></app-spinner>
+  } @else if (!producto()) {
+    <div class="text-center py-20 text-gray-400">{{ 'PRODUCT_DETAIL.NOT_FOUND' | translate }}</div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="bg-surface rounded-2xl h-80 md:h-auto flex items-center justify-center">
+        @if (producto()!.imagenUrl) {
+          <img [src]="producto()!.imagenUrl" [alt]="producto()!.nombre" class="w-full h-full object-cover rounded-2xl">
+        } @else {
+          <span class="text-8xl">🔆</span>
+        }
+      </div>
+
+      <div class="flex flex-col">
+        <span class="text-sm text-primary font-medium mb-1">{{ producto()!.categoria?.nombre }}</span>
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ producto()!.nombre }}</h1>
+        <p class="text-gray-500 mb-6">{{ producto()!.descripcion }}</p>
+
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-surface rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-primary">{{ producto()!.potenciaWatts }}W</p>
+            <p class="text-xs text-gray-500 mt-1">{{ 'PRODUCT_DETAIL.POWER' | translate }}</p>
+          </div>
+          <div class="bg-surface rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-primary">{{ producto()!.eficiencia }}%</p>
+            <p class="text-xs text-gray-500 mt-1">{{ 'PRODUCT_DETAIL.EFFICIENCY' | translate }}</p>
+          </div>
+          <div class="bg-surface rounded-xl p-3 text-center">
+            <p class="text-2xl font-bold text-primary">{{ producto()!.garantiaAnios }}</p>
+            <p class="text-xs text-gray-500 mt-1">{{ 'PRODUCT_DETAIL.WARRANTY' | translate }}</p>
+          </div>
+        </div>
+
+        <p class="text-4xl font-bold text-primary mb-2">{{ producto()!.precio | currency:'COP':'symbol':'1.0-0' }}</p>
+        <p class="text-sm text-gray-400 mb-8">{{ 'PRODUCT_DETAIL.STOCK' | translate }}: {{ producto()!.stock }} {{ 'PRODUCT_DETAIL.UNITS' | translate }}</p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button (click)="agregar()"
+                  class="flex-1 bg-solar hover:bg-solar-dark text-white font-semibold py-3 rounded-xl transition-colors">
+            {{ agregado() ? ('PRODUCT_DETAIL.ADDED_TO_CART' | translate) : ('PRODUCT_DETAIL.ADD_TO_CART' | translate) }}
+          </button>
+          <a routerLink="/cotizador"
+             class="flex-1 text-center border-2 border-primary text-primary hover:bg-surface font-semibold py-3 rounded-xl transition-colors">
+            {{ 'PRODUCT_DETAIL.QUOTE_INSTALLATION' | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

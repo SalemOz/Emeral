@@ -1,0 +1,52 @@
+<div class="min-h-screen bg-surface pt-24 pb-16 px-4">
+  <div class="max-w-lg mx-auto">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-gray-900 mb-3">{{ 'QUOTER.TITLE' | translate }}</h1>
+      <p class="text-gray-500">{{ 'QUOTER.SUBTITLE' | translate }}</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm p-8 mb-6">
+      <form [formGroup]="form" (ngSubmit)="calcular()">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          {{ 'QUOTER.DAILY_CONSUMPTION' | translate }}
+        </label>
+        <div class="flex gap-3">
+          <input type="number" formControlName="consumoMensualKwh"
+                 [placeholder]="'QUOTER.CONSUMPTION_PLACEHOLDER' | translate"
+                 class="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+          <button type="submit" [disabled]="loading() || form.invalid"
+                  class="bg-solar hover:bg-solar-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors disabled:opacity-60">
+            {{ loading() ? ('QUOTER.LOADING' | translate) : ('QUOTER.CALCULATE_BTN' | translate) }}
+          </button>
+        </div>
+        @if (form.get('consumoMensualKwh')?.invalid && form.get('consumoMensualKwh')?.touched) {
+          <p class="text-red-500 text-xs mt-2">{{ 'QUOTER.INVALID_INPUT' | translate }}</p>
+        }
+      </form>
+    </div>
+
+    @if (resultado()) {
+      <div class="bg-white rounded-2xl shadow-sm p-8 border-l-4 border-primary">
+        <h2 class="text-xl font-bold text-gray-900 mb-6">{{ 'QUOTER.RESULT_TITLE' | translate }}</h2>
+        <div class="grid grid-cols-2 gap-6 mb-6">
+          <div class="text-center p-4 bg-primary/5 rounded-xl">
+            <p class="text-sm text-gray-500 mb-1">{{ 'QUOTER.PANELS_NEEDED' | translate }}</p>
+            <p class="text-4xl font-bold text-primary">{{ resultado()!.panelesRecomendados }}</p>
+            <p class="text-xs text-gray-400">paneles</p>
+          </div>
+          <div class="text-center p-4 bg-solar/5 rounded-xl">
+            <p class="text-sm text-gray-500 mb-1">{{ 'QUOTER.ESTIMATED_COST' | translate }}</p>
+            <p class="text-3xl font-bold text-solar">{{ resultado()!.costoEstimado | currency:'COP':'symbol':'1.0-0' }}</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 text-center">{{ 'QUOTER.FORMULA_NOTE' | translate }}</p>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
+        {{ 'QUOTER.ERROR' | translate }}
+      </div>
+    }
+  </div>
+</div>

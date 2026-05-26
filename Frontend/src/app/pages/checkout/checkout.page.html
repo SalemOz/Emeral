@@ -1,0 +1,76 @@
+<div class="max-w-4xl mx-auto px-4 py-10 pt-24">
+  <h1 class="text-2xl font-bold text-gray-800 mb-8">{{ 'CHECKOUT.TITLE' | translate }}</h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- Resumen readonly -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-700 mb-4">{{ 'CHECKOUT.SUMMARY' | translate }}</h2>
+      <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+        @for (item of carrito.items(); track item.producto.id) {
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">{{ item.producto.nombre }} × {{ item.cantidad }}</span>
+            <span class="font-medium">{{ item.producto.precio * item.cantidad | currency:'COP':'symbol':'1.0-0' }}</span>
+          </div>
+        }
+        <div class="border-t border-gray-100 pt-3 flex justify-between font-bold">
+          <span>{{ 'CHECKOUT.TOTAL' | translate }}</span>
+          <span class="text-green-600 text-lg">{{ carrito.total() | currency:'COP':'symbol':'1.0-0' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div>
+      <h2 class="text-lg font-semibold text-gray-700 mb-4">{{ 'CHECKOUT.SHIPPING_ADDRESS' | translate }}</h2>
+      <form [formGroup]="form" (ngSubmit)="confirmar()" class="space-y-4">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            {{ 'CHECKOUT.SHIPPING_ADDRESS' | translate }} <span class="text-red-500">*</span>
+          </label>
+          <textarea formControlName="direccionEnvio" rows="3"
+                    [placeholder]="'CHECKOUT.ADDRESS_PLACEHOLDER' | translate"
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 resize-none">
+          </textarea>
+          @if (form.get('direccionEnvio')?.invalid && form.get('direccionEnvio')?.touched) {
+            <p class="text-red-500 text-xs mt-1">{{ 'CHECKOUT.ADDRESS_REQUIRED' | translate }}</p>
+          }
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            {{ 'CHECKOUT.PAYMENT_METHOD' | translate }} <span class="text-red-500">*</span>
+          </label>
+          <select formControlName="metodoPago"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 bg-white">
+            <option value="Tarjeta">{{ 'CHECKOUT.PAYMENT_CARD' | translate }}</option>
+            <option value="Transferencia">{{ 'CHECKOUT.PAYMENT_TRANSFER' | translate }}</option>
+            <option value="Efectivo">{{ 'CHECKOUT.PAYMENT_CASH' | translate }}</option>
+          </select>
+        </div>
+
+        @if (error()) {
+          <div class="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700">
+            {{ 'CHECKOUT.ERROR' | translate }}
+          </div>
+        }
+
+        <button type="submit" [disabled]="form.invalid || enviando()"
+                class="w-full bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          @if (enviando()) {
+            {{ 'CHECKOUT.PROCESSING' | translate }}
+          } @else {
+            ✓ {{ 'CHECKOUT.CONFIRM_ORDER' | translate }}
+          }
+        </button>
+
+        <a routerLink="/carrito"
+           class="block text-center text-sm text-gray-500 hover:text-gray-700 mt-2">
+          ← {{ 'CART.TITLE' | translate }}
+        </a>
+
+      </form>
+    </div>
+  </div>
+</div>
